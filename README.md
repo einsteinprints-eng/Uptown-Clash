@@ -1,16 +1,16 @@
 # Uptown Clash
 
-A Street Fighter–style arcade fighting game with Chicago (and beyond) home stages.
+An original arcade fighting game with Chicago (and beyond) home stages.
 
 **Play:** open `index.html` in any browser, or play it online at https://einsteinprints-eng.github.io/Uptown-Clash/
 
 ## Fighters
 | Fighter | Style | Home stage |
 |---|---|---|
-| D.J. Dubb | Guile-style charge moves (Dubplate record throw, Bass Drop) | The Riviera, Uptown Chicago |
-| K.T. 34 | Ken-style (Fireball, Touchdown Upper, Hurricane Punt) | Camp Randall, 50-yard line |
-| Wilfredo | Vega-style (Hustle Roll, Sheffield Swoop, Irving Drop, Towel Toss) | Irving Park & Sheffield |
-| T.P. | Sagat-style (Guitar Shot high/low, Power Chord, Knee Slide) | Madison Square Garden |
+| D.J. Dubb | Charge fighter: hold back, then strike (Dubplate record throw, Bass Drop) | The Riviera, Uptown Chicago |
+| K.T. 34 | All-rounder with a fireball and rising uppercut (Fireball, Touchdown Upper, Hurricane Punt) | Camp Randall, 50-yard line |
+| Wilfredo | Agile acrobat with diving attacks (Hustle Roll, Sheffield Swoop, Irving Drop, Towel Toss) | Irving Park & Sheffield |
+| T.P. | Long-range power hitter (Guitar Shot high/low, Power Chord, Knee Slide) | Madison Square Garden |
 
 ## Controls
 - **Player 1:** A/D move, W jump, S crouch, F punch, G kick
