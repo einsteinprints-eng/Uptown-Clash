@@ -14,6 +14,14 @@ An original arcade fighting game with Chicago (and beyond) home stages.
 | Wilfredo | Agile acrobat with diving attacks (Hustle Roll, Sheffield Swoop, Irving Drop, Towel Toss) | Irving Park & Sheffield |
 | T.P. | Long-range power hitter (Guitar Shot high/low, Power Chord, Knee Slide) | Madison Square Garden |
 
+## Win screen
+After the last round, the winner's portrait fills the screen over the Uptown skyline at sunset and they say one line to the loser, who lies knocked out on the street.
+
+To change the words or pictures, edit the `WIN_SCREEN` list near the top of the script in `index.html`:
+- `lines`: what each fighter says. Add more in quotes, separated by commas, and one is picked at random.
+- `vs`: optional lines for one opponent, used half the time when that fighter loses.
+- `pic`: leave `''` for the built-in portrait, or put a picture next to `index.html` (for example `win/dj.png`) and write its name. Tall pictures with a see-through background look best.
+
 ## Controls
 - **Player 1:** A/D move, W jump, S crouch, F punch, G kick
 - **Player 2:** arrows move/jump/crouch, K punch, L kick
