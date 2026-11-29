@@ -2,7 +2,7 @@
 
 A Street Fighter–style arcade fighting game with Chicago (and beyond) home stages.
 
-**Play:** open `index.html` in any browser, or play it online at https://einsteinprints-eng.github.io/uptown-clash/
+**Play:** open `index.html` in any browser, or play it online at https://einsteinprints-eng.github.io/Uptown-Clash/
 
 ## Fighters
 | Fighter | Style | Home stage |
