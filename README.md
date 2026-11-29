@@ -1,5 +1,7 @@
 # Uptown Clash
 
+![Uptown Clash title screen](cover.png)
+
 An original arcade fighting game with Chicago (and beyond) home stages.
 
 **Play:** open `index.html` in any browser, or play it online at https://einsteinprints-eng.github.io/Uptown-Clash/
