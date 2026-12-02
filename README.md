@@ -15,6 +15,7 @@ An original arcade fighting game with Chicago (and beyond) home stages.
 | T.P. | Long-range power hitter (Guitar Shot high/low, Power Chord, Knee Slide) | Madison Square Garden |
 | Andros | Grappler (Runway Lariat, Couture Clinch, Pink Spiral, Final Bow) | Nettelhorst School, Broadway, Chicago |
 | Coop | Brawler with a thrown towel (Terrible Towel, Rising Shoulder, Power Dive, Power Grab) | Gainbridge Fieldhouse, Indianapolis |
+| K-Pistol | Gunslinger zoner (Gold Double, Low Double, Sky Double, Scatter Shot, Snake Slide, TNT Toss, Cattle Toss, Pitbull Rush) | The Riviera (default) |
 
 ## Win screen
 After the last round, the winner's portrait fills the screen over the Uptown skyline at sunset and they say one line to the loser, who lies knocked out on the street.
