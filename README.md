@@ -16,6 +16,7 @@ An original arcade fighting game with Chicago (and beyond) home stages.
 | Andros | Grappler (Runway Lariat, Couture Clinch, Pink Spiral, Final Bow) | Nettelhorst School, Broadway, Chicago |
 | Coop | Brawler with a thrown towel (Terrible Towel, Rising Shoulder, Power Dive, Power Grab) | Gainbridge Fieldhouse, Indianapolis |
 | K-Pistol | Gunslinger zoner (Gold Double, Low Double, Sky Double, Scatter Shot, Snake Slide, TNT Toss, Cattle Toss, Pitbull Rush) | Airport tarmac, Gate B7 |
+| Big Fras | Fast heavyweight boxer, all punches (Dash Straight, Dash Uppercut, Turn Punch, Rising Headbutt); walks in with two gators on chains | A farm in Jamaica |
 
 ## Win screen
 After the last round, a painted head shot of the winner fills the left of the screen over the Uptown skyline at sunset, their line to the loser is typed out beside their name, and the loser's beaten face sits in the corner. Each costume has its own head shots.
