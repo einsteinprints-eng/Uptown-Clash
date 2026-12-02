@@ -18,12 +18,12 @@ An original arcade fighting game with Chicago (and beyond) home stages.
 | K-Pistol | Gunslinger zoner (Gold Double, Low Double, Sky Double, Scatter Shot, Snake Slide, TNT Toss, Cattle Toss, Pitbull Rush) | The Riviera (default) |
 
 ## Win screen
-After the last round, the winner's portrait fills the screen over the Uptown skyline at sunset and they say one line to the loser, who lies knocked out on the street.
+After the last round, a painted head shot of the winner fills the left of the screen over the Uptown skyline at sunset, their line to the loser is typed out beside their name, and the loser's beaten face sits in the corner. Each costume has its own head shots.
 
 To change the words or pictures, edit the `WIN_SCREEN` list near the top of the script in `index.html`:
 - `lines`: what each fighter says. Add more in quotes, separated by commas, and one is picked at random.
 - `vs`: optional lines for one opponent, used half the time when that fighter loses.
-- `pic`: leave `''` for the built-in portrait, or put a picture next to `index.html` (for example `win/dj.png`) and write its name. Tall pictures with a see-through background look best.
+- `pic`: leave `''` for the built-in head shot, or put a picture next to `index.html` (for example `win/dj.png`) and write its name. Tall pictures with a see-through background look best.
 
 ## Controls
 - **Player 1:** A/D move, W jump, S crouch, F punch, G kick
