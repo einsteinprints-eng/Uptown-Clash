@@ -1483,8 +1483,8 @@ function koArt(def){const S=sprites(def);let src=(S.lie||S.idle)[0];
 function winStart(){const w=p1.wins>=2?p1:p2,l=w===p1?p2:p1,c=WIN_SCREEN[w.def.name]||{},alt=ROSTER.indexOf(w.def)<0;
   Object.assign(WS,{on:true,t0:pt,w,l,n:0,done:0,picShown:false});
   WS.lines=wrapText(winLine(w,l),200);WS.len=WS.lines.reduce((s,x)=>s+x.length,0);
-  WS.pic=alt&&c.altPic&&PICOK[c.altPic]?c.altPic:c.pic&&PICOK[c.pic]?c.pic:'';
-  WS.art=WS.pic?null:(hsArt(w.def)||winArt(w.def));WS.ko=hsLose(l.def)||koArt(l.def);
+  WS.pic='';   // victory sprites only: no painted head shots or pictures
+  WS.art=winArt(w.def);WS.ko=hsLose(l.def)||koArt(l.def);
   const im=$('winPic');im.hidden=true;if(WS.pic){im.src=WS.pic;im.alt=w.def.name}
   SFX.fanfare()}
 function winOff(){WS.on=false;if(WS.picShown){$('winPic').hidden=true;WS.picShown=false}}

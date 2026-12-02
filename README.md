@@ -19,7 +19,7 @@ An original arcade fighting game with Chicago (and beyond) home stages.
 | Big Fras | Fast heavyweight boxer, all punches (Dash Straight, Dash Uppercut, Turn Punch, Rising Headbutt); walks in with two gators on chains | A farm in Jamaica |
 
 ## Win screen
-After the last round, a painted head shot of the winner fills the left of the screen over the Uptown skyline at sunset, and their custom line is typed out beside their name. Only the winner is shown. Each costume has its own head shots.
+After the last round, the winner's victory sprite fills the left of the screen over the Uptown skyline at sunset, and their custom line is typed out beside their name. Only the winner is shown.
 
 To change the words or pictures, edit the `WIN_SCREEN` list near the top of the script in `index.html`:
 - `lines`: what each fighter says. Add more in quotes, separated by commas, and one is picked at random.
