@@ -149,7 +149,7 @@ const ROSTER = [
 // {loser} and {winner} inside a line become the fighters' names.
 const WIN_SCREEN = {
   'D.J. DUBB': { pic:'', altPic:'',
-    lines:["Ya scruuuub, you need more practice G.D., A-Phi!!!"],
+    lines:["Ya Faaaaaaaa get, A-Phi...G.D.!!"],
     vs:{} },
   'K.T. 34': { pic:'', altPic:'',
     lines:["Blade, you need more copper and sea moss before you challenge me again!"],
@@ -165,6 +165,12 @@ const WIN_SCREEN = {
     vs:{} },
   'COOP': { pic:'', altPic:'',
     lines:["Playboy, stop, you ain't big ten!"],
+    vs:{} },
+  'K-PISTOL': { pic:'', altPic:'',
+    lines:["C'mon, man, stop this dude"],
+    vs:{} },
+  'BIG FRAS': { pic:'', altPic:'',
+    lines:["Dig it!! Hey, little boy, you could never mess with the Fra Fra Train!! power up Fras!!"],
     vs:{} },
 };
 // ===================================================================
@@ -1500,7 +1506,7 @@ function textShade(){if(SHADE)return SHADE;const W=214,H=120,[c,g]=mk(W,H),im=g.
   g.putImageData(im,0,0);return SHADE=c}
 function drawWin(){const k=pt-WS.t0,w=WS.w;ctx.imageSmoothingEnabled=false;
   if(WINBG.complete&&WINBG.naturalWidth)ctx.drawImage(WINBG,0,0);else R(0,0,SW,SH,'#2a0f3a');
-  const L=WS.ko;if(L){if(L.hs)ctx.drawImage(L,SW-L.width-6,SH-L.height);else ctx.drawImage(L,Math.round(306-L.width/2),219-L.height)}
+  const L=null;if(L){if(L.hs)ctx.drawImage(L,SW-L.width-6,SH-L.height);else ctx.drawImage(L,Math.round(306-L.width/2),219-L.height)}
   const A=WS.art;if(A){if(A.hs){const px=6,py=SH-A.h;ctx.drawImage(A.glow,px-A.G,py-A.G);ctx.drawImage(A.c,px,py)}
     else{const w2=A.w*2,h2=A.h*2,px=Math.round(98-w2/2),py=h2<=206?216-h2:10;ctx.drawImage(A.glow,px-A.G,py-A.G);ctx.drawImage(A.c,px,py,w2,h2)}}
   const nm=w.def.name;ctx.font='16px "Press Start 2P"';const big=ctx.measureText(nm).width<=176;
