@@ -135,7 +135,7 @@ const ROSTER = [
     speed:1.4, jump:0.95, power:1.1, size:1.18, sfx:{dashS:'dive',dashU:'shoulder',turn:'turn',headbutt:'shoulder'},
     moves:['dashS','dashU','turn','headbutt'], names:{dashS:'DASH STRAIGHT',dashU:'DASH UPPERCUT',turn:'TURN PUNCH',headbutt:'RISING HEADBUTT'},
     special:{ name:'DASH STRAIGHT', type:'none', input:'none', color:'#1f9a3a', core:'#ffffff', speed:0, damage:0 } },
-  { name:'BIG JIMMY', art:'jlv', altArt:'jph', altColor:'#ffffff', artMap:'bj', sumo:true,   // sprite art from your sheets; the Pizza Hut apron is the alternate
+  { name:'BIG JIMMY', art:'jlv', altArt:'jph', altColor:'#ffffff', artMap:'bj', home:'cullom', sumo:true,   // sprite art from your sheets; the Pizza Hut apron is the alternate
     gi:'#c8202a', trim:'#ffffff', belt:'#141414', skin:'#7a4a33', hair:'#1b1410',
     speed:0.88, jump:0.85, power:1.15, size:1.12, sfx:{slap:'slaps',sumohb:'dive',splash:'flash'},
     moves:['slap','sumohb','splash','oicho'], names:{slap:'HUNDRED PALMS',sumohb:'SUMO HEADBUTT',splash:'BODY DROP',oicho:'BIG TOSS'},
@@ -173,6 +173,9 @@ const WIN_SCREEN = {
     vs:{} },
   'K-PISTOL': { pic:'', altPic:'',
     lines:["C'mon, man, stop this dude"],
+    vs:{} },
+  'BIG JIMMY': { pic:'', altPic:'',
+    lines:["I told you high school football was harder than little league!"],
     vs:{} },
   'BIG FRAS': { pic:'', altPic:'',
     lines:["Dig it!! Hey, little boy, you could never mess with the Fra Fra Train!! power up Fras!!"],
@@ -1197,7 +1200,48 @@ function buildJam(){seed=79;buildFlag();const JP=[...IPAL,'#009b3a','#fed100','#
   quantize(main,JP,false);
   const crowd=[];for(let x2=8;x2<lw(LAY.crowd);x2+=15+rnd()*14)crowd.push({x:x2|0,h:22+rnd()*12|0,c:['#009b3a','#fed100','#141414','#e0e0d4','#c8202a','#2a6ab0'][rnd()*6|0],sk:['#4a2a1c','#6e3e26','#8f5a36','#5a3a26'][rnd()*4|0],cap:rnd()<.35,ph:rnd()*6});
   STAGES.jam={kind:'jam',label:'JAMAICA  THE FARM',sky,back,main,crowd}}
-function pickStage(){const h=p1&&p1.def.home;if(h==='jam'){ST=STAGES.jam;return}if(h==='air'){ST=STAGES.air;return}ST=h==='irving'?STAGES.irving:h==='camp'?STAGES.camp:h==='msg'?STAGES.msg:h==='nettel'?STAGES.nettel:h==='fever'?STAGES.fever:STAGES.riv}
+function person(g,x,y,o){const{c='#2a6ab0',sk='#8f5a36',hair='#1b1410',dress=false,sit=false,blanket=null}=o;
+  if(sit){g.fillStyle=blanket||c;g.fillRect(x-8,y-14,16,14);g.fillStyle=sk;g.beginPath();g.arc(x,y-18,4,0,7);g.fill();g.fillStyle=hair;g.fillRect(x-4,y-23,8,3);return}
+  if(dress){g.fillStyle=hair;g.fillRect(x-5,y-37,10,12);g.fillStyle=c;g.beginPath();g.moveTo(x-4,y-26);g.lineTo(x+4,y-26);g.lineTo(x+8,y-8);g.lineTo(x-8,y-8);g.fill();
+    g.fillStyle=sk;g.fillRect(x-3,y-8,2,8);g.fillRect(x+1,y-8,2,8);g.beginPath();g.arc(x,y-31,4,0,7);g.fill();return}
+  g.fillStyle='#2a2a34';g.fillRect(x-4,y-14,3,14);g.fillRect(x+1,y-14,3,14);g.fillStyle=c;g.fillRect(x-5,y-27,10,14);g.fillStyle=sk;g.beginPath();g.arc(x,y-31,4,0,7);g.fill();g.fillStyle=hair;g.fillRect(x-4,y-36,8,3)}
+function buildCullom(){seed=97;
+  const[sky,s]=mk(lw(LAY.sky),SH);let gr=s.createLinearGradient(0,0,0,160);gr.addColorStop(0,'#2a3a6a');gr.addColorStop(.6,'#c070a0');gr.addColorStop(1,'#ffc890');s.fillStyle=gr;s.fillRect(0,0,sky.width,SH);
+  let x=0;while(x<sky.width){const w=12+rnd()*22|0,h=20+rnd()*40|0;s.fillStyle='#3b2a6b';s.fillRect(x,150-h,w,h+30);x+=w+2}
+  quantize(sky,IPAL,false);
+  const[back,b]=mk(lw(LAY.back),SH);
+  // the church: stone front, tall steeple with a cross, rose window, arched doors
+  const CX=96;b.save();b.translate(0,24);b.fillStyle='#a8a89c';b.fillRect(CX,70,120,110);b.fillStyle='#8a8a80';for(let y=74;y<180;y+=6)b.fillRect(CX,y,120,1);
+  b.beginPath();b.moveTo(CX-6,72);b.lineTo(CX+60,34);b.lineTo(CX+126,72);b.fillStyle='#8a8a80';b.fill();
+  b.fillStyle='#a8a89c';b.fillRect(CX+46,-10,28,84);b.beginPath();b.moveTo(CX+42,-8);b.lineTo(CX+60,-24);b.lineTo(CX+78,-8);b.fill();
+  b.fillStyle='#3a3a44';b.beginPath();b.arc(CX+60,22,7,Math.PI,0);b.fill();b.fillRect(CX+53,22,14,16);
+  b.fillStyle='#ffe070';b.fillRect(CX+59,-40,2,18);b.fillRect(CX+55,-35,10,2);
+  const RC=['#c8202a','#2a6ab0','#ffb020','#3cc060'];for(let i=0;i<8;i++){b.fillStyle=RC[i%4];b.beginPath();b.moveTo(CX+60,62);b.arc(CX+60,62,13,i*Math.PI/4,(i+1)*Math.PI/4);b.fill()}
+  b.fillStyle='#e0e0d4';b.beginPath();b.arc(CX+60,62,4,0,7);b.fill();
+  for(const wx of[CX+14,CX+92]){b.fillStyle='#2a6ab0';b.fillRect(wx,92,14,30);b.beginPath();b.arc(wx+7,92,7,Math.PI,0);b.fill();b.fillStyle='#ffb020';b.fillRect(wx+6,86,2,36)}
+  b.fillStyle='#4a2a1c';b.fillRect(CX+46,130,28,50);b.beginPath();b.arc(CX+60,130,14,Math.PI,0);b.fill();b.fillStyle='#c8c8bc';for(let i=0;i<4;i++)b.fillRect(CX+36-i*4,168+i*3,48+i*8,3);b.restore();
+  // brick two-flats either side
+  for(const[bx,bw]of[[0,CX-14],[CX+134,back.width-CX-134]]){b.fillStyle='#7a2e1e';b.fillRect(bx,96,bw,84);for(let yy=104;yy<170;yy+=18)for(let xx=bx+8;xx<bx+bw-12;xx+=22){b.fillStyle=rnd()<.35?'#ffe0b8':'#3a4a6a';b.fillRect(xx,yy,10,12)}}
+  quantize(back,IPAL,false);
+  const[main,m]=mk(lw(LAY.main),SH);
+  // the big CULLOM sign, center of the street
+  const SX=main.width*.7|0;m.fillStyle='#5a5a66';m.fillRect(SX-2,58,4,122);
+  m.fillStyle='#fff8e0';m.fillRect(SX-78,58,156,30);m.fillStyle='#1f7a3a';m.fillRect(SX-76,60,152,26);T8(m,'CULLOM',SX,65,'#fff8e0','center',16);
+  m.fillStyle='#fff8e0';m.fillRect(SX-30,90,60,12);m.fillStyle='#1f7a3a';m.fillRect(SX-29,91,58,10);T8(m,'STREET',SX,93,'#fff8e0','center');
+  // unhoused neighbors by the church fence: tent, cart, blankets
+  m.fillStyle='#2a6ab0';m.beginPath();m.moveTo(40,172);m.lineTo(62,146);m.lineTo(84,172);m.fill();m.fillStyle='#14365a';m.beginPath();m.moveTo(58,172);m.lineTo(62,156);m.lineTo(66,172);m.fill();
+  m.strokeStyle='#97a6b0';m.lineWidth=1;m.strokeRect(96,152,22,14);for(let i=0;i<5;i++){m.beginPath();m.moveTo(96+i*5,152);m.lineTo(96+i*5,166);m.stroke()}m.fillStyle='#3a3a44';m.fillRect(98,166,3,3);m.fillRect(114,166,3,3);
+  m.fillStyle='#8a6a3a';m.fillRect(100,146,14,8);
+  person(m,132,172,{sit:true,blanket:'#6a5a3a',sk:'#6e3e26',hair:'#3a3a44'});person(m,148,172,{sit:true,blanket:'#5a2a6a',sk:'#b07a4a',hair:'#8a8a80'});
+  person(m,main.width-90,172,{sit:true,blanket:'#3a5a3a',sk:'#4a2a1c',hair:'#1b1410'});m.fillStyle='#8a6a3a';m.fillRect(main.width-80,164,8,8);
+  // women watching from the stoops
+  const WC=['#ff40a0','#c8202a','#ffb020','#c070ff','#40d0ff','#e0e0d4'],SK=['#4a2a1c','#6e3e26','#8f5a36','#b07a4a','#e0c48e'];
+  for(const wx of[190,214,236,main.width-170,main.width-148,main.width-126])person(m,wx,170,{dress:true,c:WC[rnd()*6|0],sk:SK[rnd()*5|0],hair:['#1b1410','#3a2a1c','#e8c890','#7a2e1e'][rnd()*4|0]});
+  m.fillStyle='#1e1e24';for(let i=0;i<main.width;i+=5)m.fillRect(i,166,1,10);m.fillRect(0,166,main.width,1);
+  quantize(main,[...IPAL,'#ff40a0','#c070ff','#40d0ff','#14365a'],false);
+  const crowd=[];for(let x2=10;x2<lw(LAY.crowd);x2+=20+rnd()*22){const w=rnd()<.6;crowd.push({x:x2|0,h:24+rnd()*10|0,c:w?WC[rnd()*6|0]:['#3a3a44','#2a6ab0','#7a2e1e'][rnd()*3|0],sk:SK[rnd()*5|0],cap:!w&&rnd()<.4,long:w,hair:['#1b1410','#3a2a1c','#e8c890','#7a2e1e'][rnd()*4|0],ph:rnd()*6})}
+  STAGES.cullom={kind:'irving',label:'CULLOM STREET',sky,back,main,crowd,MX:-999,MW:0,MY:-99}}
+function pickStage(){const h=p1&&p1.def.home;if(h==='cullom'){ST=STAGES.cullom;return}if(h==='jam'){ST=STAGES.jam;return}if(h==='air'){ST=STAGES.air;return}ST=h==='irving'?STAGES.irving:h==='camp'?STAGES.camp:h==='msg'?STAGES.msg:h==='nettel'?STAGES.nettel:h==='fever'?STAGES.fever:STAGES.riv}
 
 // ---------- drawing ----------
 function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x|0,y|0,w|0,h|0)}
@@ -1308,7 +1352,7 @@ function stageCrowd(){const cx=-cam*LAY.crowd,cheer=hype>0||phase==='over',jump=
     const legs=ST.kind==='riv'?'#141029':'#3a3a44',lh=Math.round(p.h*.42),body=p.h-8-lh;
     R(x-4,top+8+body,3,lh,legs);R(x+1,top+8+body,3,lh,legs);R(x-6,top+8,12,body,p.c);R(x-6,top+8,2,body,'rgba(0,0,0,.35)');
     if(!cheer){R(x-8,top+9,2,body-2,p.c);R(x+6,top+9,2,body-2,p.c)}
-    ctx.fillStyle=p.sk;ctx.beginPath();ctx.arc(x,top+4,4,0,7);ctx.fill();
+    if(p.long){R(x-5,top-1,10,9,p.hair);R(x-6,top+5,12,6,p.hair)}ctx.fillStyle=p.sk;ctx.beginPath();ctx.arc(x,top+4,4,0,7);ctx.fill();
     if(p.cap)R(x-4,top-1,9,3,'#141029');if(p.phone&&ST.kind==='msg'){R(x+5,top-6+Math.round(Math.sin(frame*.1+p.ph)*2),2,6,p.c);R(x+5,top-8+Math.round(Math.sin(frame*.1+p.ph)*2),2,2,frame%30<25?'#ffffff':'#40d0ff')}if(cheer&&(p.x%3===0)){R(x-8,top-6,2,12,p.c);R(x+6,top-4,2,12,p.c)}}
   if(ST.kind!=='riv')return;R(0,172,SW,2,'#97a6b0');R(0,178,SW,1,'#6a7d8c');for(let u=0;u<WORLD;u+=40){const x=(u-cam*LAY.crowd)|0;R(x,172,2,8,'#6a7d8c')}}
 function lamps(){if(ST.kind!=='riv')return;for(const u of[70,570]){const x=Math.round(u-cam);if(x<-30||x>SW+30)continue;
@@ -1581,7 +1625,7 @@ window.sheetURL=()=>lastSheet&&lastSheet.toDataURL('image/png');
 let last=performance.now(),acc=0;
 function loop(now){acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){update();acc-=1000/60}draw();requestAnimationFrame(loop)}
 moveList(1);moveList(2);
-(document.fonts?document.fonts.load('8px "Press Start 2P"'):Promise.resolve()).catch(()=>{}).finally(()=>{loadArt().then(()=>{buildStage();buildIrving();buildCamp();buildMSG();buildNettel();buildFever();buildAir();buildJam();preview();requestAnimationFrame(loop)})});
+(document.fonts?document.fonts.load('8px "Press Start 2P"'):Promise.resolve()).catch(()=>{}).finally(()=>{loadArt().then(()=>{buildStage();buildIrving();buildCamp();buildMSG();buildNettel();buildFever();buildAir();buildJam();buildCullom();preview();requestAnimationFrame(loop)})});
 }
 </script>
 </body>
