@@ -140,7 +140,7 @@ const ROSTER = [
     speed:0.88, jump:0.85, power:1.15, size:1.12, sfx:{slap:'slaps',sumohb:'dive',splash:'flash'},
     moves:['slap','sumohb','splash','oicho'], names:{slap:'HUNDRED PALMS',sumohb:'SUMO HEADBUTT',splash:'BODY DROP',oicho:'BIG TOSS'},
     special:{ name:'DOUGH SHOT', type:'dough', frames:['D13','D14','D15'], input:'motion', color:'#f0deb0', core:'#ffffff', speed:6, damage:10 } },
-  { name:'DREW', art:'dvel', altArt:'dham', altColor:'#ffd34d', artMap:'dr', drew:true,   // sprite art from your sheet; the black-and-gold Hammer outfit is the alternate
+  { name:'DREW', art:'dvel', altArt:'dham', altColor:'#ffd34d', artMap:'dr', home:'foodtown', drew:true,   // sprite art from your sheet; the black-and-gold Hammer outfit is the alternate
     gi:'#6a1a4a', trim:'#ffffff', belt:'#141414', skin:'#8f5b3e', hair:'#1b1410',
     speed:1.15, jump:1.05, power:0.95, size:1.06, sfx:{rise:'shoulder',fkick:'dive'},
     moves:['rekka','rise','fkick'], names:{rekka:'VELVET RUSH',rise:'RISING DRAGON KICK',fkick:'FLYING KICK'},
@@ -1273,7 +1273,36 @@ function buildCullom(){seed=97;
   quantize(main,[...IPAL,'#ff40a0','#c070ff','#40d0ff','#14365a'],false);
   const crowd=[];for(let x2=10;x2<lw(LAY.crowd);x2+=20+rnd()*22){const w=rnd()<.6;crowd.push({x:x2|0,h:24+rnd()*10|0,c:w?WC[rnd()*6|0]:['#3a3a44','#2a6ab0','#7a2e1e'][rnd()*3|0],sk:SK[rnd()*5|0],cap:!w&&rnd()<.4,long:w,hair:['#1b1410','#3a2a1c','#e8c890','#7a2e1e'][rnd()*4|0],ph:rnd()*6})}
   STAGES.cullom={kind:'irving',label:'CULLOM STREET',sky,back,main,crowd,MX:-999,MW:0,MY:-99}}
-function pickStage(){const h=p1&&p1.def.home;if(h==='cullom'){ST=STAGES.cullom;return}if(h==='jam'){ST=STAGES.jam;return}if(h==='air'){ST=STAGES.air;return}ST=h==='irving'?STAGES.irving:h==='camp'?STAGES.camp:h==='msg'?STAGES.msg:h==='nettel'?STAGES.nettel:h==='fever'?STAGES.fever:STAGES.riv}
+function buildFoodTown(){seed=113;
+  const[sky,s]=mk(lw(LAY.sky),SH);let gr=s.createLinearGradient(0,0,0,160);gr.addColorStop(0,'#1d1740');gr.addColorStop(.6,'#3b2a6b');gr.addColorStop(1,'#8a4a6e');s.fillStyle=gr;s.fillRect(0,0,sky.width,SH);
+  for(let i=0;i<40;i++){s.fillStyle='#c7d0d4';s.fillRect(rnd()*sky.width|0,rnd()*70|0,1,1)}
+  let x=0;while(x<sky.width){const w=10+rnd()*20|0,h=24+rnd()*50|0;s.fillStyle='#2a1f55';s.fillRect(x,150-h,w,h+30);for(let yy=154-h;yy<146;yy+=5)for(let xx=x+2;xx<x+w-2;xx+=4)if(rnd()<.2){s.fillStyle='#f29a5a';s.fillRect(xx,yy,1,2)}x+=w+2}
+  quantize(sky,IPAL,false);
+  const[back,b]=mk(lw(LAY.back),SH);x=0;
+  while(x<back.width){const w=50+rnd()*40|0,h=70+rnd()*40|0;b.fillStyle=['#7a2e1e','#9a3e28','#a8a89c','#8a8a80'][rnd()*4|0];b.fillRect(x,170-h,w,h+10);b.fillStyle='#3a3a44';b.fillRect(x,170-h,w,3);
+    for(let yy=170-h+10;yy<160;yy+=14)for(let xx=x+6;xx<x+w-8;xx+=12){b.fillStyle=rnd()<.4?'#ffe0b8':'#3a4a6a';b.fillRect(xx,yy,7,9)}x+=w+3}
+  quantize(back,IPAL,false);
+  const[main,m]=mk(lw(LAY.main),SH);
+  // courtyard apartment building on the left
+  brick(m,0,40,170,140,'#9a3e28','#7a2e1e');m.fillStyle='#e0e0d4';m.fillRect(0,36,170,5);for(const fy of[54,88,122])for(let i=0;i<5;i++)win(m,12+i*32,fy,16,22,rnd()<.35);
+  // Food Town: brick corner grocery with a long storefront and awning
+  const FX=176,FW=300;brick(m,FX,74,FW,106,'#b85a3a','#9a3e28');m.fillStyle='#e0e0d4';m.fillRect(FX-2,70,FW+4,5);
+  for(let i=0;i<6;i++)win(m,FX+16+i*48,84,22,22,i%2===0);
+  m.fillStyle='#1f7a3a';m.fillRect(FX+4,112,FW-8,10);for(let i=0;i<FW-8;i+=10){m.fillStyle=(i/10)%2?'#3cc060':'#1f7a3a';m.fillRect(FX+4+i,112,10,10)}
+  m.fillStyle='#1e1e24';m.fillRect(FX+6,124,FW-12,56);m.fillStyle='#ffe0b8';m.fillRect(FX+12,130,FW-90,44);m.fillStyle='#fff8e0';m.fillRect(FX+14,132,3,40);
+  const PR=['#c8202a','#ffb020','#3cc060','#ff7a1a','#e8303a','#7ad04a'];for(let i=0;i<20;i++){m.fillStyle=PR[i%6];m.fillRect(FX+20+i*10,160,8,8)}m.fillStyle='#8a6a3a';m.fillRect(FX+18,168,FW-110,6);
+  m.fillStyle='#cfe8f6';m.fillRect(FX+FW-70,130,50,50);m.fillStyle='#1e1e24';m.fillRect(FX+FW-46,130,2,50);
+  m.fillStyle='#c8202a';m.fillRect(FX+60,94,FW-120,14);T8(m,'FOOD TOWN',FX+FW/2,97,'#fff8e0','center');
+  // greystone on the right
+  const GX=FX+FW+4;m.fillStyle='#c8c8bc';m.fillRect(GX,50,main.width-GX,130);for(const fy of[62,100,138])for(let i=0;i<3;i++)win(m,GX+12+i*34,fy,16,24,fy===100&&i===1);
+  // street signs on the corner
+  m.fillStyle='#5a5a66';m.fillRect(FX-4,56,3,124);for(const[t,yy]of[['MONTROSE',56],['HAZEL',68]]){m.fillStyle='#fff8e0';m.fillRect(FX-44,yy,80,11);m.fillStyle='#1f7a3a';m.fillRect(FX-43,yy+1,78,9);T8(m,t,FX-4,yy+2,'#fff8e0','center')}
+  // parkway trees
+  for(const tx of[96,main.width-30]){m.fillStyle='#4a2a1c';m.fillRect(tx,110,5,70);for(let k=0;k<8;k++){m.fillStyle=['#2f6b2a','#4a8f3a','#1f4a1c'][k%3];m.beginPath();m.arc(tx+2+(rnd()-.5)*40,92+(rnd()-.5)*30,10+rnd()*8,0,7);m.fill()}}
+  quantize(main,IPAL,false);
+  const crowd=[];for(let x2=10;x2<lw(LAY.crowd);x2+=18+rnd()*20)crowd.push({x:x2|0,h:24+rnd()*10|0,c:['#2a6ab0','#c8202a','#3cc060','#e0e0d4','#ffb020','#7a2e1e','#c070ff'][rnd()*7|0],sk:['#4a2a1c','#6e3e26','#8f5a36','#b07a4a','#e0c48e'][rnd()*5|0],cap:rnd()<.35,ph:rnd()*6});
+  STAGES.foodtown={kind:'irving',label:'MONTROSE & HAZEL  FOOD TOWN',led:FX+FW/2,sky,back,main,crowd,MX:-999,MW:0,MY:-99}}
+function pickStage(){const h=p1&&p1.def.home;if(h==='foodtown'){ST=STAGES.foodtown;return}if(h==='cullom'){ST=STAGES.cullom;return}if(h==='jam'){ST=STAGES.jam;return}if(h==='air'){ST=STAGES.air;return}ST=h==='irving'?STAGES.irving:h==='camp'?STAGES.camp:h==='msg'?STAGES.msg:h==='nettel'?STAGES.nettel:h==='fever'?STAGES.fever:STAGES.riv}
 
 // ---------- drawing ----------
 function R(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x|0,y|0,w|0,h|0)}
@@ -1313,6 +1342,13 @@ function stageBack(){
     for(let i=0;i<4;i++)if(Math.random()<.35){const fx2=Math.random()*SW|0,fy=50+Math.random()*110|0;R(fx2,fy,2,2,'#ffffff');R(fx2-1,fy+.5,4,1,'#fff8e0')}
     return}
   if(ST.kind==='irving'){ctx.drawImage(ST.main,mx,0);const{MX,MW,MY}=ST;
+    if(ST.led){// the free-standing LED sign in front of the store
+      const cx=Math.round(mx+ST.led),lx=cx-70,ly=58,lw2=140,lh=32;R(cx-3,ly+lh,6,90,'#5a5a66');R(lx-4,ly-4,lw2+8,lh+8,'#3a3a44');R(lx,ly,lw2,lh,'#0b0814');
+      ctx.save();ctx.beginPath();ctx.rect(lx+2,ly+2,lw2-4,lh-4);ctx.clip();ctx.font='16px "Press Start 2P"';ctx.textBaseline='top';ctx.textAlign='left';
+      const msgs=['FOOD TOWN','FRESH PRODUCE','FOOD TOWN','OPEN DAILY'],mi=((frame/240)|0)%msgs.length,t=msgs[mi],tw=ctx.measureText(t).width;
+      const sx=mi%2?lx+lw2-((frame%240)*1.4):lx+(lw2-tw)/2;ctx.fillStyle=mi%2?'#ffb020':(frame%60<50?'#ff3a1a':'#ff7a1a');ctx.fillText(t,Math.round(sx),ly+8);
+      ctx.fillStyle='rgba(11,8,20,.55)';for(let yy=ly+2;yy<ly+lh;yy+=2)ctx.fillRect(lx,yy,lw2,1);for(let xx=lx+1;xx<lx+lw2;xx+=2)ctx.fillRect(xx,ly,1,lh);ctx.restore();
+      ctx.globalAlpha=.18;R(lx-6,ly+lh+4,lw2+12,6,'#ff7a1a');ctx.globalAlpha=1}
     for(let i=0;i<MW+8;i+=4){const on=((i/4+(frame>>3))%2)===0;R(mx+MX-4+i,MY-3,2,2,on?'#fff8e0':'#b08a20');R(mx+MX-4+i,MY+25,2,2,on?'#b08a20':'#fff8e0')}
     for(let y=MY;y<MY+26;y+=4){const on=((y/4+(frame>>3))%2)===0;R(mx+MX-4,y,2,2,on?'#fff8e0':'#b08a20');R(mx+MX+MW+2,y,2,2,on?'#b08a20':'#fff8e0')}
     return}
@@ -1660,7 +1696,7 @@ window.sheetURL=()=>lastSheet&&lastSheet.toDataURL('image/png');
 let last=performance.now(),acc=0;
 function loop(now){acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){update();acc-=1000/60}draw();requestAnimationFrame(loop)}
 moveList(1);moveList(2);
-(document.fonts?document.fonts.load('8px "Press Start 2P"'):Promise.resolve()).catch(()=>{}).finally(()=>{loadArt().then(()=>{buildStage();buildIrving();buildCamp();buildMSG();buildNettel();buildFever();buildAir();buildJam();buildCullom();preview();requestAnimationFrame(loop)})});
+(document.fonts?document.fonts.load('8px "Press Start 2P"'):Promise.resolve()).catch(()=>{}).finally(()=>{loadArt().then(()=>{buildStage();buildIrving();buildCamp();buildMSG();buildNettel();buildFever();buildAir();buildJam();buildCullom();buildFoodTown();preview();requestAnimationFrame(loop)})});
 }
 </script>
 </body>
