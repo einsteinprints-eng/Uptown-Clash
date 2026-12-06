@@ -19,6 +19,7 @@ An original arcade fighting game with Chicago (and beyond) home stages.
 | Big Fras | Fast heavyweight boxer, all punches (Dash Straight, Dash Uppercut, Turn Punch, Rising Headbutt); walks in with two gators on chains | A farm in Jamaica |
 | Big Jimmy | Sumo-style heavyweight (Hundred Palms, Sumo Headbutt, Body Drop, Big Toss, Dough Shot) | Cullom Street |
 | Drew | Fast martial artist (Velvet Rush three-punch chain, Rising Dragon Kick, Flying Kick) | Montrose & Hazel, in front of Food Town |
+| Little Kha | Smallest and quickest; Ryu-style (Football Throw, Soccer Ball Throw, Birthday Uppercut, Spin Kick) | Philadelphia stadium |
 
 ## Win screen
 After the last round, the winner's victory sprite fills the left of the screen over the Uptown skyline at sunset, and their custom line is typed out beside their name. Only the winner is shown.
