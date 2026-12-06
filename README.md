@@ -29,6 +29,9 @@ To change the words or pictures, edit the `WIN_SCREEN` list near the top of the 
 - `vs`: optional lines for one opponent, used half the time when that fighter loses.
 - `pic`: leave `''` for the built-in head shot, or put a picture next to `index.html` (for example `win/dj.png`) and write its name. Tall pictures with a see-through background look best.
 
+## Story mode
+The default when playing the computer. Pick one fighter and beat every other fighter on the roster to become **Uptown Champ**. The first fight is on your own home turf; every fight after that is on the opponent's home stage. Each opponent is 5% tougher than the last. Lose a fight and you rematch that opponent.
+
 ## Controls
 - **Player 1:** A/D move, W jump, S crouch, F punch, G kick
 - **Player 2:** arrows move/jump/crouch, K punch, L kick
